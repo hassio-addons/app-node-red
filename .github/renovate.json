@@ -8,7 +8,7 @@
   "commitMessageTopic": "{{depName}}",
   "customDatasources": {
     "alpine": {
-      "defaultRegistryUrlTemplate": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/",
+      "defaultRegistryUrlTemplate": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/",
       "format": "html"
     }
   },
@@ -32,7 +32,7 @@
       ],
       "versioningTemplate": "loose",
       "datasourceTemplate": "custom.alpine",
-      "depNameTemplate": "alpine_3_24/{{{replace 'openssh-client-default' 'openssh' package}}}",
+      "depNameTemplate": "alpine_3_25/{{{replace 'openssh-client-default' 'openssh' package}}}",
       "extractVersionTemplate": "^{{{package}}}-(?<version>\\d.*)\\.apk$"
     }
   ],
@@ -44,9 +44,9 @@
     {
       "description": "Packages that live in the Alpine community repository",
       "matchDatasources": ["custom.alpine"],
-      "matchPackageNames": ["alpine_3_24/npm"],
+      "matchPackageNames": ["alpine_3_25/npm"],
       "registryUrls": [
-        "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/x86_64/"
+        "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/x86_64/"
       ]
     },
     {

@@ -27,7 +27,13 @@ if bashio::config.has_value 'npm_packages'; then
         npmlist+=("$package")
     done
 
+    # npm 12 refuses packages from git or a URL, and skips install scripts, which
+    # is what native modules are built with. These packages are explicitly listed
+    # by the user, so keep installing them the way npm always has.
     npm install \
+        --allow-git=all \
+        --allow-remote=all \
+        --dangerously-allow-all-scripts \
         --omit=dev \
         --omit=optional \
         "${npmlist[@]}" \
