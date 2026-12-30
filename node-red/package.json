@@ -38,5 +38,8 @@
   },
   "engines": {
     "node": ">=18.5"
+  },
+  "allowScripts": {
+    "@serialport/bindings-cpp": true
   }
 }
