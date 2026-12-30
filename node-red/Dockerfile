@@ -16,26 +16,36 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ARG ALPINE_MIRROR=https://mirrors.aliyun.com/alpine
 ARG NPM_REGISTRY=https://registry.npmmirror.com
 
+# The base image pins its apk packages in /etc/apk/world (e.g. musl=1.2.6-r7).
+# Alpine 3.25 is a rolling repository: while the base image was built, packages
+# such as musl-dev moved to 1.2.6-r9 and now require musl=1.2.6-r9. Keeping the
+# base pins makes apk unable to select packages on a locally built image, so drop
+# the version constraints and bring the base system in sync with the repository
+# before adding anything else. For the same reason the packages below are not
+# pinned to exact revisions.
 # Setup base
 RUN \
     sed -i "s|https://dl-cdn.alpinelinux.org/alpine|${ALPINE_MIRROR}|g" \
         /etc/apk/repositories \
     \
+    && sed -i -E '/^[a-zA-Z0-9]/s/=[^=]+$//' /etc/apk/world \
+    && apk upgrade --no-cache \
+    \
     && apk add --no-cache --virtual .build-dependencies \
-        build-base=0.5-r4 \
-        linux-headers=7.2.1-r0 \
-        nodejs-dev=26.15.1-r0 \
-        py3-pip=26.2.1-r1 \
-        python3-dev=3.14.11-r0 \
+        build-base \
+        linux-headers \
+        nodejs-dev \
+        py3-pip \
+        python3-dev \
     \
     && apk add --no-cache \
-        git=2.56.1-r0 \
-        icu-data-full=78.3-r0 \
-        nginx=1.30.9-r0 \
-        nodejs=26.15.1-r0 \
-        npm=12.2.3-r0 \
-        openssh-client-default=10.6_p2-r0 \
-        patch=2.8.1-r0 \
+        git \
+        icu-data-full \
+        nginx \
+        nodejs \
+        npm \
+        openssh-client-default \
+        patch \
     \
     && npm install \
         --allow-remote=all \
