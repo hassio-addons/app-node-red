@@ -11,11 +11,20 @@ WORKDIR /opt
 # Set shell
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
+# Use mirrors that are reachable from networks where the Alpine CDN / npm registry
+# are slow or blocked. Both can be overridden with --build-arg.
+ARG ALPINE_MIRROR=https://mirrors.aliyun.com/alpine
+ARG NPM_REGISTRY=https://registry.npmmirror.com
+
 # Setup base
 RUN \
-    apk add --no-cache --virtual .build-dependencies \
+    sed -i "s|https://dl-cdn.alpinelinux.org/alpine|${ALPINE_MIRROR}|g" \
+        /etc/apk/repositories \
+    \
+    && apk add --no-cache --virtual .build-dependencies \
         build-base=0.5-r4 \
         linux-headers=7.2.1-r0 \
+        nodejs-dev=26.15.1-r0 \
         py3-pip=26.2.1-r1 \
         python3-dev=3.14.11-r0 \
     \
@@ -34,7 +43,9 @@ RUN \
         --no-fund \
         --no-update-notifier \
         --omit=dev \
+        --registry="${NPM_REGISTRY}" \
     && npm_config_build_from_source=true \
+        npm_config_nodedir=/usr \
         npm rebuild @serialport/bindings-cpp \
     \
     && npm cache clear --force \
