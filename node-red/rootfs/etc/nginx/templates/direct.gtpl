@@ -21,10 +21,14 @@ server {
     {{ if not .leave_front_door_open }}
     location = /authentication {
         internal;
+        {{ if env "SUPERVISOR_SOCKET" }}
+        proxy_pass              http://unix:{{ env "SUPERVISOR_SOCKET" }}:/auth;
+        {{ else }}
         proxy_pass              http://supervisor/auth;
+        proxy_set_header        X-Supervisor-Token "{{ env "SUPERVISOR_TOKEN" }}";
+        {{ end }}
         proxy_pass_request_body off;
         proxy_set_header        Content-Length "";
-        proxy_set_header        X-Supervisor-Token "{{ env "SUPERVISOR_TOKEN" }}";
     }
     {{ end }}
 
