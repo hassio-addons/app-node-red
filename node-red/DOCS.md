@@ -268,6 +268,10 @@ contextStorage: {
 },
 ```
 
+If `settings.js` already has a `contextStorage` property, add only the
+`persistent` entry to it and keep your `default`. A second `contextStorage`
+property would replace the first.
+
 Flows only use it when they choose the `persistent` store.
 
 ## Known issues and limitations
