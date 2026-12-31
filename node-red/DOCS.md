@@ -251,6 +251,25 @@ The time zone will need to reflect your environment.
 
 Save the file and restart the Node-RED app.
 
+## Context storage
+
+Node-RED keeps context values in memory by default, so they are lost on a
+restart. New installations also have a context store named `persistent`, which
+saves its values in the `context` folder of the app configuration folder.
+
+The app does not change an existing `settings.js` file. To add the store, put
+the following inside `module.exports = {`, then restart the Node-RED app.
+
+```js
+contextStorage: {
+  default: "memory",
+  memory: { module: "memory" },
+  persistent: { module: "localfilesystem" },
+},
+```
+
+Flows only use it when they choose the `persistent` store.
+
 ## Known issues and limitations
 
 - If you cannot access HTTP nodes or Node-RED Dashboard, please check

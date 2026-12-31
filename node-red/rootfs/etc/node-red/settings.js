@@ -156,6 +156,15 @@ module.exports = {
     // j5board:require("johnny-five").Board({repl:false})
   },
 
+  // Context stores keep the values saved with the context nodes and functions.
+  // Memory is the default and is lost on a restart. Values in the "persistent"
+  // store are saved in the `context` folder next to this file.
+  contextStorage: {
+    default: "memory",
+    memory: { module: "memory" },
+    persistent: { module: "localfilesystem" },
+  },
+
   // The following property can be used to order the categories in the editor
   // palette. If a node's category is not in the list, the category will get
   // added to the end of the palette.
