@@ -47,7 +47,7 @@
   },
   "overrides": {
     "castv2": {
-      "protobufjs": "7.6.6"
+      "protobufjs": "8.8.1"
     },
     "google-tts-api": {
       "axios": "0.36.0"
