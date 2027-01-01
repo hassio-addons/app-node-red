@@ -40,6 +40,9 @@
     "node": ">=18.5"
   },
   "allowScripts": {
-    "@serialport/bindings-cpp": true
+    "@serialport/bindings-cpp": true,
+    "es5-ext": false,
+    "protobufjs": false,
+    "snyk": false
   }
 }

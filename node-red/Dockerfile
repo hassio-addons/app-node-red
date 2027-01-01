@@ -2,8 +2,8 @@ ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.1.0
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
-# Copy Node-RED package.json
-COPY package.json /opt/
+# Copy Node-RED package.json, with its lock file and the npm settings
+COPY package.json package-lock.json .npmrc /opt/
 
 # Set workdir
 WORKDIR /opt
@@ -12,6 +12,12 @@ WORKDIR /opt
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # Setup base
+#
+# The lock file decides what gets installed, and "npm audit signatures" fails
+# the build when a registry signature or attestation does not check out.
+#
+# The npm settings are for this build only. They are removed afterwards, so they
+# do not get in the way of packages users install themselves.
 RUN \
     apk add --no-cache --virtual .build-dependencies \
         build-base=0.5-r4 \
@@ -28,12 +34,12 @@ RUN \
         openssh-client-default=10.6_p2-r0 \
         patch=2.8.1-r0 \
     \
-    && npm install \
-        --allow-remote=all \
+    && npm ci \
         --no-audit \
         --no-fund \
         --no-update-notifier \
         --omit=dev \
+    && npm audit signatures \
     && npm_config_build_from_source=true \
         npm rebuild @serialport/bindings-cpp \
     \
@@ -44,6 +50,7 @@ RUN \
     && apk del --no-cache --purge .build-dependencies \
     && rm -fr \
         /etc/nginx \
+        /opt/.npmrc \
         /root/.cache \
         /root/.npm \
         /root/.nrpmrc \
