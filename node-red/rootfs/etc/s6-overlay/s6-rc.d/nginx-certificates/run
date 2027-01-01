@@ -1,0 +1,38 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# Home Assistant Community Apps
+# Makes NGINX use a renewed certificate, like the ones from Let's Encrypt
+#
+# NGINX only reads a certificate when it starts. So this checks the files every
+# hour, and lets NGINX read them again if they changed.
+# ==============================================================================
+declare -a files
+declare current
+declare known
+
+mapfile -t files < <(
+    sed -nE 's/^\s*ssl_certificate(_key)?\s+(.+);$/\2/p' \
+        /etc/nginx/servers/*.conf | sort -u
+)
+
+# Nothing to do without SSL
+if [[ "${#files[@]}" -eq 0 ]]; then
+    exec sleep infinity
+fi
+
+known=$(sha256sum "${files[@]}")
+while sleep 3600; do
+    # A file that can't be read is probably being replaced, so try again later
+    current=$(sha256sum "${files[@]}" 2> /dev/null) || continue
+    [[ "${current}" == "${known}" ]] && continue
+    known="${current}"
+
+    if nginx -t -q && nginx -s reload; then
+        bashio::log.info "The SSL certificate changed, NGINX now uses the new one"
+    else
+        bashio::log.warning \
+            "The SSL certificate changed, but NGINX can't use the new one." \
+            "It keeps using the old one until that is fixed."
+    fi
+done
