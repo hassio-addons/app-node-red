@@ -40,6 +40,30 @@
     "node": ">=18.5"
   },
   "allowScripts": {
-    "@serialport/bindings-cpp": true
+    "@serialport/bindings-cpp": true,
+    "es5-ext": false,
+    "protobufjs": false,
+    "snyk": false
+  },
+  "overrides": {
+    "castv2": {
+      "protobufjs": "7.6.6"
+    },
+    "google-tts-api": {
+      "axios": "0.36.0"
+    },
+    "node-red": {
+      "axios@1": "1.23.0",
+      "js-yaml@4": "4.4.0",
+      "semver@7": "7.8.6",
+      "tar@8": "8.2.4",
+      "ws@7": "7.5.16"
+    },
+    "node-red-contrib-influxdb": {
+      "lodash": "4.18.1"
+    },
+    "node-red-contrib-sunevents": {
+      "uuid": "11.1.1"
+    }
   }
 }
