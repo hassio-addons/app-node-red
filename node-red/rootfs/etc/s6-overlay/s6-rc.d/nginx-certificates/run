@@ -26,13 +26,13 @@ while sleep 3600; do
     # A file that can't be read is probably being replaced, so try again later
     current=$(sha256sum "${files[@]}" 2> /dev/null) || continue
     [[ "${current}" == "${known}" ]] && continue
-    known="${current}"
 
     if nginx -t -q && nginx -s reload; then
+        known="${current}"
         bashio::log.info "The SSL certificate changed, NGINX now uses the new one"
     else
         bashio::log.warning \
             "The SSL certificate changed, but NGINX can't use the new one." \
-            "It keeps using the old one until that is fixed."
+            "It keeps using the old one, and tries again in an hour."
     fi
 done
