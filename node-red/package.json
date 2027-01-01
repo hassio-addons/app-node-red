@@ -50,7 +50,7 @@
       "protobufjs": "7.6.6"
     },
     "google-tts-api": {
-      "axios": "0.36.0"
+      "axios": "1.23.0"
     },
     "node-red": {
       "axios@1": "1.23.0",
