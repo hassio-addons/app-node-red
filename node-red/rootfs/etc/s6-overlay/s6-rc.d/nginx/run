@@ -2,11 +2,11 @@
 # shellcheck shell=bash
 # ==============================================================================
 # Home Assistant Community App: Node-RED
-# Runs the Nginx daemon
+# Runs the NGINX daemon
 # ==============================================================================
 
 # Wait for Node-RED to become available
 bashio::net.wait_for 46836 localhost 300
 
-bashio::log.info "Starting NGinx..."
+bashio::log.info "Starting NGINX..."
 exec nginx
