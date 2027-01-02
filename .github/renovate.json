@@ -73,6 +73,13 @@
       "automerge": true
     },
     {
+      "description": "Overrides patch packages that the nodes can't update yet, a new major can break them",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["overrides"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
       "matchManagers": ["github-actions"],
       "addLabels": ["github_actions"],
       "rangeStrategy": "pin"
