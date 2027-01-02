@@ -37,7 +37,7 @@ if bashio::config.has_value 'npm_packages'; then
         --omit=dev \
         --omit=optional \
         "${npmlist[@]}" \
-           || bashio::exit.nok "Failed to install a specified npm package"
+        || bashio::exit.nok "Failed to install a specified npm package"
 fi
 
 # Executes user commands on startup
